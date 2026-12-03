@@ -2,7 +2,7 @@
 
 Payments dashboard system: Cloudflare Worker API + static dashboard UI (customers, terminals, transactions, invoices, wallet, providers).
 
-> الكود الكامل للمشروع موجود كأرشيف في `globalpay-project.zip` (80 ملفاً، بدون `node_modules`).
+> المستودع الآن كامل: كل ملفات الكود والصور وملفات PDF موجودة داخله. ملف `IMPORT-REPORT.md` يحتوي بصمات SHA-256 لكل ملف تم استيراده.
 
 ## Project layout
 
@@ -36,14 +36,6 @@ Keep secrets out of the repo: no API keys, merchant credentials or `.dev.vars` f
 - Deposits stay `pending` until an admin confirms them; withdrawals are marked `paid` with a reference. No automatic success messages are generated for money that was not actually received.
 - Terminal Suite (UBS vPOS / Ingenico) requires a real `TID` and host keys from the bank; without them the section runs in simulation mode only.
 
-## ملفات لم تُرفع بعد / Not pushed yet
+## import-assets workflow
 
-هذه الملفات الكبيرة لم تُرفع عبر واجهة GitHub API وتوجد داخل `globalpay-project.zip` فقط:
-
-- `worker/src/index.js` (سيرفر الـ Worker)
-- `worker/public/app.js` (واجهة اللوحة المبنية)
-- `files/GlobalPay.html` و`site/public/index.html` (تصميم الموقع الأصلي)
-- `build_app.py` (سكربت بناء الواجهة)
-- `worker/package-lock.json` و`app/package-lock.json` (تُولَّد بـ `npm install`)
-
-الصور ولقطات الشاشة وملفات PDF أيضاً داخل الأرشيف فقط.
+`.github/workflows/import-assets.yml` ينزّل الأرشيف الكامل (`globalpay-project.zip`) ثم يستورد كل ملف فيه إلى المستودع (كود + صور + PDF)، ويولّد `IMPORT-REPORT.md` بعدد الملفات وبصمات SHA-256. يمكن تشغيله يدوياً من تبويب Actions عند تحديث الأرشيف.
