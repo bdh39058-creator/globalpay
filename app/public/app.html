@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalPay — لوحة التحكم الحقيقية</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div><b>GLOBALPAY</b><small id="env">Real backend · SQLite</small></div>
+  <div class="grow"></div>
+  <div style="text-align:end">
+    <b id="who">—</b>
+    <small id="role">—</small>
+  </div>
+  <a class="btn small" href="/wallet">المحفظة والسحب</a>
+  <button class="btn small danger" id="logout">خروج</button>
+</header>
+
+<main class="wrap">
+  <div class="note">
+    هذه نسخة حقيقية: تسجيل الدخول والبيانات محفوظة في قاعدة بيانات على السيرفر.
+    <b>لا توجد أي بوابة دفع مربوطة بعد:</b> رصيد المحفظة يكبر بتأكيد الإيداعات من الإدارة،
+    والتحويل الخارجي يُنفَّذ بعد المراجعة ويُسجَّل برقم العملية —
+    <a href="/wallet" style="color:var(--cyan)">افتح المحفظة والسحب</a>.
+  </div>
+
+  <section class="grid" id="kpis"></section>
+
+  <section class="panel">
+    <h3>العملاء <span class="muted" id="custCount"></span></h3>
+    <div class="row" style="margin-bottom:12px">
+      <label>الاسم<input id="cName" placeholder="اسم العميل"></label>
+      <label>البريد<input id="cEmail" type="email" placeholder="client@example.com"></label>
+      <label>الهاتف<input id="cPhone" placeholder="+970 59 000 0000"></label>
+      <label style="max-width:90px">الدولة<input id="cCountry" value="PS" maxlength="2"></label>
+      <button class="btn primary" id="addCustomer">إضافة عميل</button>
+    </div>
+    <div id="customers"></div>
+  </section>
+
+  <section class="panel">
+    <h3>الفواتير</h3>
+    <div id="invoices"></div>
+  </section>
+
+  <section class="panel">
+    <h3>مزودو الدفع <span class="badge">غير مُعدّ</span></h3>
+    <div id="providers"></div>
+  </section>
+
+  <section class="panel hide" id="usersPanel">
+    <h3>المستخدمون <span class="muted">للمدير فقط</span></h3>
+    <div class="row" style="margin-bottom:12px">
+      <label>الاسم<input id="uName" placeholder="اسم المستخدم"></label>
+      <label>البريد<input id="uEmail" type="email" placeholder="user@example.com"></label>
+      <label>كلمة المرور<input id="uPass" type="password" placeholder="10 أحرف على الأقل"></label>
+      <label style="max-width:140px">الصلاحية
+        <select id="uRole"><option value="viewer">viewer</option><option value="accountant">accountant</option><option value="admin">admin</option></select>
+      </label>
+      <button class="btn primary" id="addUser">إضافة</button>
+    </div>
+    <div id="users"></div>
+  </section>
+
+  <section class="panel hide" id="auditPanel">
+    <h3>سجل التدقيق</h3>
+    <div id="audit"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
