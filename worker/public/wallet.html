@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalPay — المحفظة والسحب</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div><b>GLOBALPAY</b><small>المحفظة والسحب · Wallet</small></div>
+  <div class="grow"></div>
+  <div style="text-align:end">
+    <b id="who">—</b>
+    <small id="role">—</small>
+  </div>
+  <a class="btn small" href="/app">اللوحة</a>
+  <button class="btn small danger" id="logout">خروج</button>
+</header>
+
+<main class="wrap">
+  <div class="note">
+    رصيدك هنا حقيقي ومحفوظ في قاعدة البيانات. عند طلب السحب <b>يُحجز المبلغ فوراً</b> من رصيدك المتاح،
+    ثم تُراجعه الإدارة وتنفّذ التحويل ويسجّل رقم العملية (tx hash / مرجع بنكي).
+    لا يوجد تحويل آلي إلا بعد ربط مفاتيح مزوّد الدفع أو منصة التداول.
+  </div>
+
+  <section class="grid" id="balances"></section>
+  <div class="muted" id="balancesNote" style="text-align:center"></div>
+
+  <section class="panel">
+    <h3>طلب سحب <span class="muted" id="feeNote">—</span></h3>
+    <div class="row">
+      <label>العملة<select id="wCurrency"></select></label>
+      <label>المبلغ<input id="wAmount" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+      <label>إلى وسيلة الاستلام<select id="wMethod"></select></label>
+      <button class="btn primary" id="wSubmit">إرسال طلب السحب</button>
+    </div>
+    <p class="muted" id="wPreview" style="margin-top:10px">اختر العملة والمبلغ.</p>
+  </section>
+
+  <section class="panel">
+    <h3>وسائل الاستلام <span class="muted">محفظتك أو حسابك البنكي</span></h3>
+    <div class="row">
+      <label style="max-width:180px">النوع
+        <select id="mKind">
+          <option value="crypto">محفظة USDT</option>
+          <option value="exchange">Binance Pay ID</option>
+          <option value="bank">حساب بنكي (IBAN)</option>
+        </select>
+      </label>
+      <label id="mNetworkWrap" style="max-width:230px">الشبكة<select id="mNetwork"></select></label>
+      <label>الاسم أو التسمية<input id="mLabel" maxlength="60" placeholder="مثال: محفظة Trust Wallet"></label>
+      <label id="mHolderWrap" class="hide">اسم صاحب الحساب<input id="mHolder" maxlength="80" placeholder="كما في البنك"></label>
+      <label id="mBankCurWrap" class="hide" style="max-width:150px">العملة
+        <select id="mBankCur"><option value="USD">USD</option><option value="ILS">ILS</option><option value="EUR">EUR</option></select>
+      </label>
+      <label>العنوان / IBAN / المعرف<input id="mAddress" autocomplete="off" dir="ltr" placeholder="T… أو 0x… أو IBAN أو Binance ID"></label>
+      <button class="btn primary" id="mAdd">إضافة وسيلة</button>
+    </div>
+    <p class="muted" id="mHint" style="margin-top:8px"></p>
+    <div id="methods" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h3>طلبات السحب</h3>
+    <div id="withdrawals"></div>
+  </section>
+
+  <section class="panel">
+    <h3>إعلان إيداع <span class="muted">دخلت أموال عبر وسيلة دفع؟ سجّلها</span></h3>
+    <div class="row">
+      <label>العملة<select id="dCurrency"></select></label>
+      <label>المبلغ<input id="dAmount" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+      <label>الوسيلة<select id="dProvider"></select></label>
+      <label>رقم العملية / المرجع<input id="dRef" autocomplete="off" dir="ltr" placeholder="TX / REF"></label>
+      <button class="btn primary" id="dSubmit">إرسال للتأكيد</button>
+    </div>
+    <div id="deposits" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h3>حركة الرصيد</h3>
+    <div id="entries"></div>
+  </section>
+
+  <section class="panel hide" id="adminPanel">
+    <h3>مراجعة الطلبات <span class="muted">للمدير فقط</span></h3>
+    <div id="adminQueue"></div>
+  </section>
+</main>
+
+<script src="/wallet.js"></script>
+</body>
+</html>

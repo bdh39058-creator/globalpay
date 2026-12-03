@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 226 340] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1410 >>
+stream
+BT 0.06 0.08 0.1 rg /F2 13 Tf 1 0 0 1 80 312 Tm (GLOBALPAY) Tj ET
+BT 0.32 0.35 0.4 rg /F1 7 Tf 1 0 0 1 64 296 Tm (SMART POS - PAYMENT RECEIPT) Tj ET
+0.7 0.72 0.76 RG 0.7 w 12 288 m 214 288 l S
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 270 Tm (TERMINAL) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 172 270 Tm (GP-POS-01) Tj ET
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 256 Tm (MERCHANT) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 145 256 Tm (GlobalPay Store) Tj ET
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 242 Tm (DATE) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 136 242 Tm (02/12/2026, 16:07) Tj ET
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 228 Tm (REF) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 163 228 Tm (GP-ENVT4049) Tj ET
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 214 Tm (METHOD) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 154 214 Tm (Visa ****4242) Tj ET
+BT 0.28 0.31 0.36 rg /F1 9 Tf 1 0 0 1 14 200 Tm (STATUS) Tj ET
+BT 0.05 0.06 0.09 rg /F1 9 Tf 1 0 0 1 176 200 Tm (APPROVED) Tj ET
+0.7 0.72 0.76 RG 0.7 w 12 190 m 214 190 l S
+BT 0.28 0.31 0.36 rg /F1 11 Tf 1 0 0 1 14 172 Tm (AMOUNT) Tj ET
+BT 0.05 0.06 0.09 rg /F2 11 Tf 1 0 0 1 169 172 Tm ($320.00) Tj ET
+0.7 0.72 0.76 RG 0.7 w 12 162 m 214 162 l S
+BT 0.06 0.08 0.1 rg /F2 11 Tf 1 0 0 1 88 144 Tm (APPROVED) Tj ET
+BT 0.06 0.08 0.1 rg /F2 8 Tf 1 0 0 1 79 128 Tm (CARDHOLDER COPY) Tj ET
+BT 0.06 0.08 0.1 rg /F2 8 Tf 1 0 0 1 93 116 Tm (THANK YOU) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (GlobalPay Receipt) /Producer (GlobalPay) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001712 00000 n 
+0000001809 00000 n 
+0000001911 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1981
+%%EOF
