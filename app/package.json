@@ -1,0 +1,18 @@
+{
+  "name": "globalpay-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GlobalPay real backend foundation: server, SQLite database and session authentication. No payment movement yet.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --env-file-if-exists=.env --watch src/index.js",
+    "set-password": "node --env-file-if-exists=.env src/set-password.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

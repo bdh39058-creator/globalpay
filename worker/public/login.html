@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalPay — تسجيل الدخول</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="center">
+  <form class="card" id="form" autocomplete="on">
+    <div class="logo">GLOBAL<span>PAY</span></div>
+    <p class="sub">نظام حقيقي · تسجيل دخول بالحساب</p>
+    <label>البريد الإلكتروني
+      <input name="email" type="email" required autocomplete="username" placeholder="you@example.com">
+    </label>
+    <label>كلمة المرور
+      <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••••">
+    </label>
+    <button class="btn primary block" type="submit">دخول</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="muted" style="text-align:center;margin-top:6px">الجلسة محفوظة في قاعدة البيانات</p>
+  </form>
+
+  <form class="card hide" id="setupForm" autocomplete="on">
+    <div class="logo">GLOBAL<span>PAY</span></div>
+    <p class="sub">الإعداد الأول · أنشئ حساب المدير</p>
+    <label>الاسم
+      <input name="name" type="text" required maxlength="80" placeholder="اسمك">
+    </label>
+    <label>البريد الإلكتروني
+      <input name="email" type="email" required autocomplete="username" placeholder="you@example.com">
+    </label>
+    <label>كلمة المرور (10 أحرف على الأقل)
+      <input name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="••••••••••">
+    </label>
+    <button class="btn primary block" type="submit">إنشاء حساب المدير</button>
+    <p class="err" id="setupErr" role="alert"></p>
+  </form>
+</div>
+<script src="/login.js"></script>
+</body>
+</html>
