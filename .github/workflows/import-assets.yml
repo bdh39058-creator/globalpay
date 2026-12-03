@@ -1,0 +1,44 @@
+name: Import archive assets
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download project archive
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/project.zip "https://globalpay-download-3xckhu-preview.freebuff.site/globalpay-project.zip"
+          test -s /tmp/project.zip
+          unzip -q /tmp/project.zip -d /tmp/project
+          echo "extracted files: $(find /tmp/project -type f | wc -l)"
+          echo "images+pdf: $(find /tmp/project/files -type f \( -name '*.png' -o -name '*.pdf' \) | wc -l)"
+
+      - name: Sync archive into repository
+        run: |
+          rm -f /tmp/project/files/.freebuff-project-files.json
+          rm -rf /tmp/project/.git
+          rsync -a --exclude '.git' --exclude 'node_modules' /tmp/project/ "$GITHUB_WORKSPACE/"
+
+      - name: Commit and push
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "globalpay-import-bot"
+          git config user.email "import-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "أضف بقية ملفات المشروع من الأرشيف: الصور وملفات PDF والملفات الكبيرة"
+          git push
