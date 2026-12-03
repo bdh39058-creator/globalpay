@@ -13,7 +13,6 @@ worker/            # Cloudflare Worker (API + assets)
   package.json     # wrangler + build scripts
   deploy.json      # deployment manifest (entrypoint + assets)
   wrangler.local.jsonc
-build_app.py       # builds public/app.css + app.js from the original HTML
 site/public/       # original single-file UI
 files/             # screenshots, sample PDFs and the project archive
 ```
@@ -36,3 +35,15 @@ Keep secrets out of the repo: no API keys, merchant credentials or `.dev.vars` f
 
 - Deposits stay `pending` until an admin confirms them; withdrawals are marked `paid` with a reference. No automatic success messages are generated for money that was not actually received.
 - Terminal Suite (UBS vPOS / Ingenico) requires a real `TID` and host keys from the bank; without them the section runs in simulation mode only.
+
+## ملفات لم تُرفع بعد / Not pushed yet
+
+هذه الملفات الكبيرة لم تُرفع عبر واجهة GitHub API وتوجد داخل `globalpay-project.zip` فقط:
+
+- `worker/src/index.js` (سيرفر الـ Worker)
+- `worker/public/app.js` (واجهة اللوحة المبنية)
+- `files/GlobalPay.html` و`site/public/index.html` (تصميم الموقع الأصلي)
+- `build_app.py` (سكربت بناء الواجهة)
+- `worker/package-lock.json` و`app/package-lock.json` (تُولَّد بـ `npm install`)
+
+الصور ولقطات الشاشة وملفات PDF أيضاً داخل الأرشيف فقط.
