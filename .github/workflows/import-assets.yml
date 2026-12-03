@@ -30,15 +30,45 @@ jobs:
           rm -rf /tmp/project/.git
           rsync -a --exclude '.git' --exclude 'node_modules' /tmp/project/ "$GITHUB_WORKSPACE/"
 
-      - name: Commit and push
+      - name: Commit project files
         run: |
           cd "$GITHUB_WORKSPACE"
           git config user.name "globalpay-import-bot"
           git config user.email "import-bot@users.noreply.github.com"
-          git add -A
+          git add -A ':!IMPORT-REPORT.md'
           if git diff --cached --quiet; then
             echo "nothing to commit"
-            exit 0
+          else
+            git commit -m "أضف بقية ملفات المشروع من الأرشيف: الصور وملفات PDF والملفات الكبيرة"
+            git push
           fi
-          git commit -m "أضف بقية ملفات المشروع من الأرشيف: الصور وملفات PDF والملفات الكبيرة"
-          git push
+
+      - name: Write import report
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "globalpay-import-bot"
+          git config user.email "import-bot@users.noreply.github.com"
+          {
+            echo "# تقرير استيراد الأرشيف"
+            echo
+            echo "- عدد صور PNG: $(ls files/*.png 2>/dev/null | wc -l)"
+            echo "- عدد ملفات PDF: $(ls files/*.pdf 2>/dev/null | wc -l)"
+            echo "- إجمالي ملفات مجلد files/: $(ls files/ | wc -l)"
+            echo "- إجمالي الملفات في المستودع (بدون .git): $(git ls-files | wc -l)"
+            echo
+            echo "## بصمات SHA-256"
+            echo
+            echo '```'
+            sha256sum files/*.png files/*.pdf files/GlobalPay.html \
+              worker/src/index.js worker/public/app.js app/public/app.js \
+              site/public/index.html build_app.py \
+              worker/package-lock.json app/package-lock.json
+            echo '```'
+          } > IMPORT-REPORT.md
+          git add -f IMPORT-REPORT.md
+          if git diff --cached --quiet; then
+            echo "report unchanged"
+          else
+            git commit -m "أضف تقرير الاستيراد"
+            git push
+          fi
